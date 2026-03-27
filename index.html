@@ -114,6 +114,9 @@
   <button class="tab"        onclick="switchLesson(3,this)">🐯 L4 Tt</button>
   <button class="tab"        onclick="switchLesson(4,this)">🪁 L5 Phonics</button>
   <button class="tab"        onclick="switchLesson(5,this)">🏃 L6 Actions</button>
+  <button class="tab"        onclick="switchLesson(6,this)">🐘 L7 Animals</button>
+  <button class="tab"        onclick="switchLesson(7,this)">🍎 L8 Food</button>
+  <button class="tab"        onclick="switchLesson(8,this)">🌟 L9 World</button>
 </div>
 
 <!-- ═══════════════════════════════════ LESSON 1 ═══════════════════════════════════ -->
@@ -868,14 +871,389 @@
   <!-- Complete Banner (inside lesson 6) -->
   <div class="complete-banner" id="completeBanner">
     <div class="big-star">⭐</div>
-    <h3>Amazing! You finished all 6 lessons!</h3>
-    <p>You practised: mango · monkey · bell · pencil · noodles · nuts · tiger · turtle · goat · kite · lake · lemons · lunchbox</p>
+    <h3>Amazing! You finished all 9 lessons!</h3>
+    <p>You practised: mango · monkey · bell · pencil · noodles · nuts · tiger · turtle · goat · kite · lake · lemons · lunchbox · elephant · lion · cat · dog · duck · horse · apple · cake · milk · chips · water · ball · bike · bag · head · hand · foot · face · star · sun · moon · flower · tree · ice cream</p>
     <div class="finish-stats" id="finishStats"></div>
     <div class="finish-actions">
       <button class="finish-panel-btn" id="reviewToggleBtn" onclick="toggleReview()" style="display:none">📋 Review Incorrect</button>
       <button class="finish-panel-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to Top</button>
     </div>
     <div class="review-panel" id="reviewPanel" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ LESSON 7 ═══════════════════════════════════ -->
+<div class="lesson" id="lesson-6">
+  <div class="lesson-header"><div class="icon">🐘</div><div><h2>Lesson 7 — Animals &amp; Family</h2><p>father · boy · girl · cat · dog · duck · horse · elephant · lion</p></div></div>
+  <div class="dot-row" id="dots-6"></div>
+
+  <!-- L7Q1: Multi-Blank + Options -->
+  <div class="q-slide active" id="L7Q1">
+    <div class="ex-card">
+      <div class="ex-type">✏️ Multi-Blank + Options</div>
+      <div class="ex-question">Fill in the blank. Choose the correct word.</div>
+      <div class="pic-for-word">🐘</div>
+      <div class="sentence-blank">It is big and grey. It is an <span class="blank-slot" id="blank-L7Q1">___</span>.</div>
+      <div class="word-choices" id="wc-L7Q1">
+        <button class="word-btn" onclick="answerFill(this,'L7Q1','cat','elephant')">A. cat</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q1','dog','elephant')">B. dog</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q1','lion','elephant')">C. lion</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q1','elephant','elephant')">D. elephant</button>
+      </div>
+      <div class="feedback-msg" id="fb-L7Q1"></div>
+    </div>
+  </div>
+
+  <!-- L7Q2: Multiple Choice -->
+  <div class="q-slide" id="L7Q2">
+    <div class="ex-card">
+      <div class="ex-type">🔵 Multiple Choice</div>
+      <div class="ex-question">Which animal says "meow"? 🐱</div>
+      <div class="word-choices">
+        <button class="word-btn" onclick="answerWord(this,'L7Q2','dog','cat')">A. dog</button>
+        <button class="word-btn" onclick="answerWord(this,'L7Q2','duck','cat')">B. duck</button>
+        <button class="word-btn" onclick="answerWord(this,'L7Q2','horse','cat')">C. horse</button>
+        <button class="word-btn" onclick="answerWord(this,'L7Q2','cat','cat')">D. cat</button>
+      </div>
+      <div class="feedback-msg" id="fb-L7Q2"></div>
+    </div>
+  </div>
+
+  <!-- L7Q3: Select All Correct Answers -->
+  <div class="q-slide" id="L7Q3">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL words that are animals.</div>
+      <div class="ms-choices" id="ms-L7Q3">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L7Q3')">father</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L7Q3')">cat</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L7Q3')">duck</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L7Q3')">elephant</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L7Q3" onclick="checkMS('L7Q3',['b','c','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L7Q3"></div>
+    </div>
+  </div>
+
+  <!-- L7Q4: Select All Incorrect Answers -->
+  <div class="q-slide" id="L7Q4">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL words that are <b>NOT</b> animals.</div>
+      <div class="ms-choices" id="ms-L7Q4">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L7Q4')">father</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L7Q4')">boy</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L7Q4')">horse</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L7Q4')">lion</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L7Q4" onclick="checkMS('L7Q4',['a','b'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L7Q4"></div>
+    </div>
+  </div>
+
+  <!-- L7Q5: Select All Correct Sentences -->
+  <div class="q-slide" id="L7Q5">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are CORRECT.</div>
+      <div class="ms-choices" id="ms-L7Q5">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L7Q5')">The dog is cute.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L7Q5')">She are a girl.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L7Q5')">My father is tall.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L7Q5')">He have a cat.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L7Q5" onclick="checkMS('L7Q5',['a','c'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L7Q5"></div>
+    </div>
+  </div>
+
+  <!-- L7Q6: Select All Incorrect Sentences -->
+  <div class="q-slide" id="L7Q6">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are INCORRECT.</div>
+      <div class="ms-choices" id="ms-L7Q6">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L7Q6')">A duck can swim.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L7Q6')">The lion are big.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L7Q6')">My father is kind.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L7Q6')">The horse have four legs.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L7Q6" onclick="checkMS('L7Q6',['b','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L7Q6"></div>
+    </div>
+  </div>
+
+  <!-- L7Q7: Follow the Topic -->
+  <div class="q-slide" id="L7Q7">
+    <div class="ex-card">
+      <div class="ex-type">🌟 Follow the Topic</div>
+      <div class="ex-question">Look at the picture and complete the sentence.</div>
+      <div class="pic-for-word">🐴</div>
+      <div class="sentence-blank">It has four legs and can run fast. It is a <span class="blank-slot" id="blank-L7Q7">___</span>.</div>
+      <div class="word-choices" id="wc-L7Q7">
+        <button class="word-btn" onclick="answerFill(this,'L7Q7','dog','horse')">A. dog</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q7','lion','horse')">B. lion</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q7','duck','horse')">C. duck</button>
+        <button class="word-btn" onclick="answerFill(this,'L7Q7','horse','horse')">D. horse</button>
+      </div>
+      <div class="feedback-msg" id="fb-L7Q7"></div>
+    </div>
+  </div>
+
+  <div class="pager" id="pager-6">
+    <button class="pager-btn" id="prev-6" onclick="changePage(6,-1)" disabled>← Back</button>
+    <span class="pager-info" id="pinfo-6">1 / 7</span>
+    <button class="pager-btn primary" id="next-6" onclick="changePage(6,1)">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ LESSON 8 ═══════════════════════════════════ -->
+<div class="lesson" id="lesson-7">
+  <div class="lesson-header"><div class="icon">🍎</div><div><h2>Lesson 8 — Food, Colors &amp; Objects</h2><p>apple · cake · milk · chips · water · ball · bike · bag · orange · purple · pink · brown · black · white</p></div></div>
+  <div class="dot-row" id="dots-7"></div>
+
+  <!-- L8Q1: Multi-Blank + Options -->
+  <div class="q-slide active" id="L8Q1">
+    <div class="ex-card">
+      <div class="ex-type">✏️ Multi-Blank + Options</div>
+      <div class="ex-question">Fill in the blank. Choose the correct word.</div>
+      <div class="pic-for-word">🍰</div>
+      <div class="sentence-blank">We eat it on a birthday. It is a <span class="blank-slot" id="blank-L8Q1">___</span>.</div>
+      <div class="word-choices" id="wc-L8Q1">
+        <button class="word-btn" onclick="answerFill(this,'L8Q1','apple','cake')">A. apple</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q1','milk','cake')">B. milk</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q1','chips','cake')">C. chips</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q1','cake','cake')">D. cake</button>
+      </div>
+      <div class="feedback-msg" id="fb-L8Q1"></div>
+    </div>
+  </div>
+
+  <!-- L8Q2: Multiple Choice -->
+  <div class="q-slide" id="L8Q2">
+    <div class="ex-card">
+      <div class="ex-type">🔵 Multiple Choice</div>
+      <div class="ex-question">What color is an orange? 🍊</div>
+      <div class="word-choices">
+        <button class="word-btn" onclick="answerWord(this,'L8Q2','pink','orange')">A. pink</button>
+        <button class="word-btn" onclick="answerWord(this,'L8Q2','purple','orange')">B. purple</button>
+        <button class="word-btn" onclick="answerWord(this,'L8Q2','brown','orange')">C. brown</button>
+        <button class="word-btn" onclick="answerWord(this,'L8Q2','orange','orange')">D. orange</button>
+      </div>
+      <div class="feedback-msg" id="fb-L8Q2"></div>
+    </div>
+  </div>
+
+  <!-- L8Q3: Select All Correct Answers -->
+  <div class="q-slide" id="L8Q3">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL food or drink words.</div>
+      <div class="ms-choices" id="ms-L8Q3">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L8Q3')">apple</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L8Q3')">ball</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L8Q3')">milk</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L8Q3')">water</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L8Q3" onclick="checkMS('L8Q3',['a','c','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L8Q3"></div>
+    </div>
+  </div>
+
+  <!-- L8Q4: Select All Incorrect Answers -->
+  <div class="q-slide" id="L8Q4">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL words that are <b>NOT</b> food or drink.</div>
+      <div class="ms-choices" id="ms-L8Q4">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L8Q4')">cake</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L8Q4')">ball</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L8Q4')">chips</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L8Q4')">bag</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L8Q4" onclick="checkMS('L8Q4',['b','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L8Q4"></div>
+    </div>
+  </div>
+
+  <!-- L8Q5: Select All Correct Sentences -->
+  <div class="q-slide" id="L8Q5">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are CORRECT.</div>
+      <div class="ms-choices" id="ms-L8Q5">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L8Q5')">She has a pink bag.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L8Q5')">I drinks milk.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L8Q5')">He rides a bike.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L8Q5')">The ball are round.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L8Q5" onclick="checkMS('L8Q5',['a','c'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L8Q5"></div>
+    </div>
+  </div>
+
+  <!-- L8Q6: Select All Incorrect Sentences -->
+  <div class="q-slide" id="L8Q6">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are INCORRECT.</div>
+      <div class="ms-choices" id="ms-L8Q6">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L8Q6')">I have a black bag.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L8Q6')">She drink water.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L8Q6')">He has a brown ball.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L8Q6')">I likes chips.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L8Q6" onclick="checkMS('L8Q6',['b','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L8Q6"></div>
+    </div>
+  </div>
+
+  <!-- L8Q7: Follow the Topic -->
+  <div class="q-slide" id="L8Q7">
+    <div class="ex-card">
+      <div class="ex-type">🌟 Follow the Topic</div>
+      <div class="ex-question">Look at the picture and complete the sentence.</div>
+      <div class="pic-for-word">🚲</div>
+      <div class="sentence-blank">He rides this every day. It is a <span class="blank-slot" id="blank-L8Q7">___</span>.</div>
+      <div class="word-choices" id="wc-L8Q7">
+        <button class="word-btn" onclick="answerFill(this,'L8Q7','ball','bike')">A. ball</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q7','bag','bike')">B. bag</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q7','apple','bike')">C. apple</button>
+        <button class="word-btn" onclick="answerFill(this,'L8Q7','bike','bike')">D. bike</button>
+      </div>
+      <div class="feedback-msg" id="fb-L8Q7"></div>
+    </div>
+  </div>
+
+  <div class="pager" id="pager-7">
+    <button class="pager-btn" id="prev-7" onclick="changePage(7,-1)" disabled>← Back</button>
+    <span class="pager-info" id="pinfo-7">1 / 7</span>
+    <button class="pager-btn primary" id="next-7" onclick="changePage(7,1)">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ LESSON 9 ═══════════════════════════════════ -->
+<div class="lesson" id="lesson-8">
+  <div class="lesson-header"><div class="icon">🌟</div><div><h2>Lesson 9 — Body, World &amp; Fun</h2><p>head · hand · foot · face · hair · house · car · sun · moon · flower · tree · toy · jump · king · ice cream · mermaid · star · rain · fish · chicken</p></div></div>
+  <div class="dot-row" id="dots-8"></div>
+
+  <!-- L9Q1: Multi-Blank + Options -->
+  <div class="q-slide active" id="L9Q1">
+    <div class="ex-card">
+      <div class="ex-type">✏️ Multi-Blank + Options</div>
+      <div class="ex-question">Fill in the blank. Choose the correct word.</div>
+      <div class="pic-for-word">⭐</div>
+      <div class="sentence-blank">It shines at night in the sky. It is a <span class="blank-slot" id="blank-L9Q1">___</span>.</div>
+      <div class="word-choices" id="wc-L9Q1">
+        <button class="word-btn" onclick="answerFill(this,'L9Q1','sun','star')">A. sun</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q1','moon','star')">B. moon</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q1','flower','star')">C. flower</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q1','star','star')">D. star</button>
+      </div>
+      <div class="feedback-msg" id="fb-L9Q1"></div>
+    </div>
+  </div>
+
+  <!-- L9Q2: Multiple Choice -->
+  <div class="q-slide" id="L9Q2">
+    <div class="ex-card">
+      <div class="ex-type">🔵 Multiple Choice</div>
+      <div class="ex-question">Which body part do you use to touch things? ✋</div>
+      <div class="word-choices">
+        <button class="word-btn" onclick="answerWord(this,'L9Q2','head','hand')">A. head</button>
+        <button class="word-btn" onclick="answerWord(this,'L9Q2','foot','hand')">B. foot</button>
+        <button class="word-btn" onclick="answerWord(this,'L9Q2','face','hand')">C. face</button>
+        <button class="word-btn" onclick="answerWord(this,'L9Q2','hand','hand')">D. hand</button>
+      </div>
+      <div class="feedback-msg" id="fb-L9Q2"></div>
+    </div>
+  </div>
+
+  <!-- L9Q3: Select All Correct Answers -->
+  <div class="q-slide" id="L9Q3">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL body parts.</div>
+      <div class="ms-choices" id="ms-L9Q3">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L9Q3')">head</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L9Q3')">hand</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L9Q3')">foot</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L9Q3')">house</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L9Q3" onclick="checkMS('L9Q3',['a','b','c'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L9Q3"></div>
+    </div>
+  </div>
+
+  <!-- L9Q4: Select All Incorrect Answers -->
+  <div class="q-slide" id="L9Q4">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Answers</div>
+      <div class="ex-question">Select ALL words that are <b>NOT</b> body parts.</div>
+      <div class="ms-choices" id="ms-L9Q4">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L9Q4')">face</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L9Q4')">hair</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L9Q4')">car</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L9Q4')">tree</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L9Q4" onclick="checkMS('L9Q4',['c','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L9Q4"></div>
+    </div>
+  </div>
+
+  <!-- L9Q5: Select All Correct Sentences -->
+  <div class="q-slide" id="L9Q5">
+    <div class="ex-card">
+      <div class="ex-type">✅ Select All <span style="color:#15803d;font-weight:900">CORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are CORRECT.</div>
+      <div class="ms-choices" id="ms-L9Q5">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L9Q5')">I can see the moon.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L9Q5')">She jump high.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L9Q5')">The flower is pretty.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L9Q5')">He are a king.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L9Q5" onclick="checkMS('L9Q5',['a','c'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L9Q5"></div>
+    </div>
+  </div>
+
+  <!-- L9Q6: Select All Incorrect Sentences -->
+  <div class="q-slide" id="L9Q6">
+    <div class="ex-card">
+      <div class="ex-type">❌ Select All <span style="color:#b91c1c;font-weight:900">INCORRECT</span> Sentences</div>
+      <div class="ex-question">Select ALL sentences that are INCORRECT.</div>
+      <div class="ms-choices" id="ms-L9Q6">
+        <button class="ms-option" data-key="a" onclick="toggleMS(this,'L9Q6')">I like ice cream.</button>
+        <button class="ms-option" data-key="b" onclick="toggleMS(this,'L9Q6')">The sun shine bright.</button>
+        <button class="ms-option" data-key="c" onclick="toggleMS(this,'L9Q6')">She has long hair.</button>
+        <button class="ms-option" data-key="d" onclick="toggleMS(this,'L9Q6')">He can jumps.</button>
+      </div>
+      <button class="check-btn" id="chk-ms-L9Q6" onclick="checkMS('L9Q6',['b','d'])" disabled>Check ✓</button>
+      <div class="feedback-msg" id="fb-L9Q6"></div>
+    </div>
+  </div>
+
+  <!-- L9Q7: Follow the Topic -->
+  <div class="q-slide" id="L9Q7">
+    <div class="ex-card">
+      <div class="ex-type">🌟 Follow the Topic</div>
+      <div class="ex-question">Look at the picture and complete the sentence.</div>
+      <div class="pic-for-word">🍦</div>
+      <div class="sentence-blank">It is cold and sweet. We eat it on a hot day. It is <span class="blank-slot" id="blank-L9Q7">___</span>.</div>
+      <div class="word-choices" id="wc-L9Q7">
+        <button class="word-btn" onclick="answerFill(this,'L9Q7','cake','ice cream')">A. cake</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q7','milk','ice cream')">B. milk</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q7','star','ice cream')">C. star</button>
+        <button class="word-btn" onclick="answerFill(this,'L9Q7','ice cream','ice cream')">D. ice cream</button>
+      </div>
+      <div class="feedback-msg" id="fb-L9Q7"></div>
+    </div>
+  </div>
+
+  <div class="pager" id="pager-8">
+    <button class="pager-btn" id="prev-8" onclick="changePage(8,-1)" disabled>← Back</button>
+    <span class="pager-info" id="pinfo-8">1 / 7</span>
+    <button class="pager-btn primary" id="next-8" onclick="changePage(8,1)">🎉 Finish!</button>
   </div>
 </div>
 
@@ -888,6 +1266,9 @@ const LESSONS = [
   {qids:['L4Q1','L4Q2','L4Q3','L4Q4','L4Q5','L4Q6','L4Q7']},
   {qids:['L5Q1','L5Q2','L5Q3','L5Q4','L5Q5','L5Q6','L5Q7']},
   {qids:['L6Q1','L6Q2','L6Q3','L6Q4','L6Q5','L6Q6','L6Q7']},
+  {qids:['L7Q1','L7Q2','L7Q3','L7Q4','L7Q5','L7Q6','L7Q7']},
+  {qids:['L8Q1','L8Q2','L8Q3','L8Q4','L8Q5','L8Q6','L8Q7']},
+  {qids:['L9Q1','L9Q2','L9Q3','L9Q4','L9Q5','L9Q6','L9Q7']},
 ];
 
 /* ─── MS (multi-select) answer keys ───────────────────────────── */
@@ -898,10 +1279,13 @@ const MS_ANS = {
   L4Q3:['a','c','d'], L4Q4:['b','d'], L4Q5:['a','c'], L4Q6:['b','c'],
   L5Q3:['a','c'],     L5Q4:['b','d'], L5Q5:['a','c'], L5Q6:['b','c'],
   L6Q3:['a','c','d'], L6Q4:['c','d'], L6Q5:['a','c'], L6Q6:['b','c'],
+  L7Q3:['b','c','d'], L7Q4:['a','b'], L7Q5:['a','c'], L7Q6:['b','d'],
+  L8Q3:['a','c','d'], L8Q4:['b','d'], L8Q5:['a','c'], L8Q6:['b','d'],
+  L9Q3:['a','b','c'], L9Q4:['c','d'], L9Q5:['a','c'], L9Q6:['b','d'],
 };
 
 /* ─── State ────────────────────────────────────────────────────── */
-const pages          = [0,0,0,0,0,0];
+const pages          = [0,0,0,0,0,0,0,0,0];
 const scores         = {};
 const userSelections = {};
 const CORRECT_ANS    = {};
@@ -1092,7 +1476,7 @@ function goToPage(li, page) {
   if (prev) prev.disabled = page === 0;
   if (next) {
     const isLast = page === total - 1;
-    next.textContent = isLast ? (li < 5 ? 'Next Lesson →' : '🎉 Finish!') : 'Next →';
+    next.textContent = isLast ? (li < 8 ? 'Next Lesson →' : '🎉 Finish!') : 'Next →';
     next.disabled = scores[qids[page]] === undefined;
   }
   if (info) info.textContent = (page + 1) + ' / ' + total;
@@ -1110,7 +1494,7 @@ function changePage(li, dir) {
     if (scores[curQid] === undefined && MS_ANS[curQid]) checkMS(curQid, MS_ANS[curQid]);
   }
   if (p >= total) {
-    if (li < 5) switchLesson(li + 1, document.querySelectorAll('.tab')[li + 1]);
+    if (li < 8) switchLesson(li + 1, document.querySelectorAll('.tab')[li + 1]);
     else        finishAllLessons();
     return;
   }
@@ -1175,7 +1559,7 @@ function toggleReview() {
   const panel = document.getElementById('reviewPanel');
   if (panel.style.display === 'block') { panel.style.display = 'none'; return; }
   const incorrectQids = Object.entries(scores).filter(([, v]) => v === false).map(([k]) => k);
-  const labels = ['Mm','School','Nn','Tt','Phonics','Actions'];
+  const labels = ['Mm','School','Nn','Tt','Phonics','Actions','Animals','Food','World'];
   let html = '<h4>📋 Incorrect Questions — click to review:</h4>';
   incorrectQids.forEach(qid => {
     const li = LESSONS.findIndex(l => l.qids.includes(qid));
